@@ -440,8 +440,8 @@
         </div>
         <div class="feature-item reveal">
           <div class="ficon">${'{ICON_TRUCK}'}</div>
-          <h4>Delivery Across WORLD</h4>
-          <p>We ship worldwide from our home base.</p>
+          <h4>Delivery Across Pakistan</h4>
+          <p>We ship nationwide from our home base.</p>
         </div>
       </div>
     </section>
@@ -586,7 +586,7 @@
         <p>Once you place an order via WhatsApp, we'll confirm the details with you directly before it's finalized, including price, color and delivery address.</p>
 
         <h3>Estimated Delivery Time</h3>
-        <p>Standard delivery time: <span class="placeholder-tag">[ADD YOUR DELIVERY TIME HERE]</span></p>
+        <p>Standard delivery time: 9 days</p>
 
         <h3>Delivery Charges</h3>
         <p>Shipping charge: <span class="placeholder-tag">[ADD YOUR SHIPPING CHARGE HERE]</span></p>
@@ -712,7 +712,7 @@ function buildWhatsappLink(productName){
    2. Change "id" to a new unique number.
    3. Change "name", "price" and "description".
    4. Set "category" to one of: "Totes", "Shoulder Bags",
-      "Crossbody", "Mini Bags".
+      "Crossbody", "Mini Bags", "Travel Bags", "Backpacks".
    5. Replace "image" with your real photo URL once you host
       your own images (a normal https:// link works fine on a
       real website; this preview uses drawn placeholders instead
@@ -767,6 +767,13 @@ const PRODUCTS = [
     colors:["Black"], material:"[ADD MATERIAL HERE]", dimensions:"[ADD DIMENSIONS HERE]", availability:false },
 ];
 
+// Empty slots: each category shows 8. Replace a slot by adding a real product to PRODUCTS above.
+['Totes','Shoulder Bags','Crossbody','Mini Bags','Travel Bags','Backpacks'].forEach(cat=>{
+  for (let n = PRODUCTS.filter(p=>p.category===cat).length; n < 8; n++){
+    PRODUCTS.push({ id: 100 + PRODUCTS.length, category: cat, comingSoon: true, price: 0 });
+  }
+});
+
 function formatUSD(n){ return "$" + n.toLocaleString("en-US"); }
 
 /* ============================================================
@@ -786,7 +793,7 @@ function placeholderBlock(label, big){
   const size = big ? 72 : 40;
   return `<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--beige);gap:10px;" role="img" aria-label="Placeholder photo — replace with your product image of ${label}">
     ${bagIconSVG(size)}
-    <span style="font-family:var(--font-sans); font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:#8A7458;">Your Photo Here</span>
+    <span style="font-family:var(--font-sans); font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:#8A7458;">Coming Soon</span>
   </div>`;
 }
 function productMedia(p, big){
@@ -806,6 +813,11 @@ const ICONS = {
    RENDER HELPERS
 ============================================================ */
 function productCard(p){
+  if (p.comingSoon) return `
+  <div class="product-card">
+    <div class="product-media">${placeholderBlock('Coming soon')}</div>
+    <div class="product-body"><h3>Coming Soon</h3><p class="product-desc">${p.category}</p></div>
+  </div>`;
   return `
   <div class="product-card">
     <div class="product-media">${productMedia(p)}</div>
@@ -838,7 +850,7 @@ let currentCategory = 'All';
 let currentSort = 'default';
 
 function renderFilterChips(){
-  const cats = ['All','Totes','Shoulder Bags','Crossbody','Mini Bags'];
+  const cats = ['All','Totes','Shoulder Bags','Crossbody','Mini Bags','Travel Bags','Backpacks'];
   document.getElementById('filterChips').innerHTML = cats.map(c=>
     `<button class="chip ${currentCategory===c?'active':''}" data-cat="${c}">${c}</button>`).join('');
   document.querySelectorAll('.chip').forEach(chip=>{
@@ -850,6 +862,7 @@ function renderShopGrid(){
   let list = currentCategory==='All' ? [...PRODUCTS] : PRODUCTS.filter(p=>p.category===currentCategory);
   if (currentSort==='low') list.sort((a,b)=>a.price-b.price);
   if (currentSort==='high') list.sort((a,b)=>b.price-a.price);
+  list.sort((a,b)=>!!a.comingSoon - !!b.comingSoon);
   document.getElementById('shopGrid').innerHTML = list.length ? list.map(productCard).join('')
     : `<p style="grid-column:1/-1; text-align:center; padding:40px 0;">No products in this category yet.</p>`;
 }
@@ -857,7 +870,7 @@ function renderShopGrid(){
 function renderProductDetail(id){
   const p = PRODUCTS.find(x=>x.id===Number(id));
   const slot = document.getElementById('productDetailSlot');
-  if (!p){ slot.innerHTML = `<p>Product not found.</p>`; return; }
+  if (!p || p.comingSoon){ slot.innerHTML = `<p>Product not found.</p>`; return; }
   slot.innerHTML = `
     <div>
       <div class="pd-gallery-main" id="pdMainImage">${productMedia(p, true)}</div>
@@ -884,7 +897,7 @@ function renderProductDetail(id){
         <tr><td>Material</td><td>${p.material}</td></tr>
         <tr><td>Dimensions</td><td>${p.dimensions}</td></tr>
         <tr><td>Availability</td><td>${p.availability ? 'In stock' : 'Currently unavailable'}</td></tr>
-        <tr><td>Delivery</td><td><span class="placeholder-tag">[ADD YOUR DELIVERY TIME HERE]</span></td></tr>
+        <tr><td>Delivery</td><td>9 days</td></tr>
         <tr><td>Returns / Exchange</td><td><a href="#/shipping" data-route="shipping" style="text-decoration:underline;">See Shipping &amp; Returns</a></td></tr>
       </table>
 
@@ -902,7 +915,7 @@ function renderFAQ(){
     ["How can I place an order?", "[ADD YOUR ORDERING PROCESS HERE — e.g. message us on WhatsApp with the product name and your details.]"],
     ["Do you offer Cash on Delivery?", "[ADD YOUR COD POLICY HERE]"],
     ["Where do you deliver?", "[ADD YOUR DELIVERY AREAS HERE]"],
-    ["How long does delivery take?", "[ADD YOUR DELIVERY TIME HERE]"],
+    ["How long does delivery take?", "Delivery takes 9 days."],
     ["Can I exchange an item?", "[ADD YOUR EXCHANGE POLICY HERE]"],
     ["How can I contact Timeless Tote?", "[ADD YOUR PREFERRED CONTACT METHOD HERE — WhatsApp, Instagram DM, or email.]"],
     ["How do I know which bag is right for me?", "[ADD YOUR SIZING / STYLING GUIDANCE HERE]"],
