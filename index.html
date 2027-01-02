@@ -712,7 +712,7 @@ function buildWhatsappLink(productName){
    2. Change "id" to a new unique number.
    3. Change "name", "price" and "description".
    4. Set "category" to one of: "Totes", "Shoulder Bags",
-      "Crossbody", "Mini Bags", "Travel Bags", "Backpacks".
+      "Crossbody", "Mini Bags", "Travel Bags", "Backpacks", "Wallets & Card Holders".
    5. Replace "image" with your real photo URL once you host
       your own images (a normal https:// link works fine on a
       real website; this preview uses drawn placeholders instead
@@ -768,7 +768,7 @@ const PRODUCTS = [
 ];
 
 // Empty slots: each category shows 8. Replace a slot by adding a real product to PRODUCTS above.
-['Totes','Shoulder Bags','Crossbody','Mini Bags','Travel Bags','Backpacks'].forEach(cat=>{
+['Totes','Shoulder Bags','Crossbody','Mini Bags','Travel Bags','Backpacks','Wallets & Card Holders'].forEach(cat=>{
   for (let n = PRODUCTS.filter(p=>p.category===cat).length; n < 8; n++){
     PRODUCTS.push({ id: 100 + PRODUCTS.length, category: cat, comingSoon: true, price: 0 });
   }
@@ -850,7 +850,7 @@ let currentCategory = 'All';
 let currentSort = 'default';
 
 function renderFilterChips(){
-  const cats = ['All','Totes','Shoulder Bags','Crossbody','Mini Bags','Travel Bags','Backpacks'];
+  const cats = ['All','Totes','Shoulder Bags','Crossbody','Mini Bags','Travel Bags','Backpacks','Wallets & Card Holders'];
   document.getElementById('filterChips').innerHTML = cats.map(c=>
     `<button class="chip ${currentCategory===c?'active':''}" data-cat="${c}">${c}</button>`).join('');
   document.querySelectorAll('.chip').forEach(chip=>{
