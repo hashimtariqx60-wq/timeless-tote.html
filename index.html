@@ -765,8 +765,20 @@ const PRODUCTS = [
     description:"A quietly elegant shoulder bag for evenings that matter.",
     image:"placeholder", additionalImages:["placeholder","placeholder"],
     colors:["Black"], material:"[ADD MATERIAL HERE]", dimensions:"[ADD DIMENSIONS HERE]", availability:false },
+];{
+  id: 8,
+  name: "Patterned Compact Wallet",
+  price: 270,
+  category: "Wallets & Card Holders",
+  description: "A compact patterned wallet featuring elegant detailing and a refined finish.",
+  image: "https://raw.githubusercontent.com/hashimtariqx60-wq/timeless-tote.html/main/WhatsApp%20Image%202027-01-02%20at%2011.47.01%20PM.jpeg",
+  additionalImages: [],
+  colors: [],
+  material: "Not specified",
+  dimensions: "Not specified",
+  availability: true
+}
 ];
-
 // Empty slots: each category shows 8. Replace a slot by adding a real product to PRODUCTS above.
 ['Totes','Shoulder Bags','Crossbody','Mini Bags','Travel Bags','Backpacks','Wallets & Card Holders'].forEach(cat=>{
   for (let n = PRODUCTS.filter(p=>p.category===cat).length; n < 8; n++){
