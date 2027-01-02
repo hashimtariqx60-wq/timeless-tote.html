@@ -353,6 +353,230 @@
 }
 
 #products{scroll-margin-top:90px;}
+  
+/* ==========================================
+   TIMELESS TOTE — MOBILE RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 600px) {
+
+  /* Header */
+  .nav-row {
+    padding: 12px 0;
+  }
+
+  .logo {
+    font-size: 1.4rem;
+  }
+
+  .hamburger {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* General spacing */
+  .container {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  section.section {
+    padding: 42px 0;
+  }
+
+  .section-head {
+    margin-bottom: 26px;
+  }
+
+  .section-head h2 {
+    font-size: 2rem;
+  }
+
+  .section-head p {
+    font-size: 0.94rem;
+  }
+
+  /* Homepage hero */
+  .hero-intro {
+    grid-template-columns: 1fr;
+    padding: 40px 20px;
+    gap: 24px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(38px, 10vw, 48px);
+    line-height: 1.08;
+  }
+
+  .hero-tagline {
+    letter-spacing: 2.5px;
+  }
+
+  .hero-image img {
+    width: 100%;
+    height: auto;
+    max-height: 380px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .hero-button {
+    padding: 14px 20px;
+  }
+
+  /* Product filters */
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .filter-chips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .chip {
+    padding: 11px 8px;
+    font-size: 0.78rem;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .chip[data-cat="Wallets & Card Holders"] {
+    grid-column: 1 / -1;
+  }
+
+  .sort-select {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  /* Product cards */
+  .product-grid,
+  .product-grid.cols-4 {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .product-card {
+    width: 100%;
+  }
+
+  .product-media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .product-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .product-body {
+    padding: 18px;
+    gap: 9px;
+  }
+
+  .product-body h3 {
+    font-size: 1.3rem;
+  }
+
+  .product-price {
+    font-size: 1.05rem;
+  }
+
+  .product-desc {
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .product-actions {
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 10px;
+  }
+
+  .product-actions .btn {
+    width: 100%;
+    min-height: 44px;
+    font-size: 0.85rem;
+  }
+
+  /* Features */
+  .features-strip {
+    padding: 26px 0;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 14px;
+  }
+
+  .feature-item h4 {
+    font-size: 0.85rem;
+  }
+
+  .feature-item p {
+    font-size: 0.76rem;
+  }
+
+  /* Instagram */
+  .insta-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+
+  /* Reviews */
+  .review-card {
+    padding: 18px;
+  }
+
+  /* Product detail */
+  .pd-grid {
+    gap: 24px;
+  }
+
+  .pd-cta-box {
+    padding: 18px;
+  }
+
+  /* Footer */
+  footer.site-footer {
+    padding: 40px 0 25px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* WhatsApp */
+  .sticky-whatsapp {
+    width: 52px;
+    height: 52px;
+    right: 14px;
+    bottom: 16px;
+  }
+}
+
+/* Extra-small phones */
+@media (max-width: 380px) {
+  .hero-content h1 {
+    font-size: 36px;
+  }
+
+  .product-body {
+    padding: 14px;
+  }
+
+  .filter-chips {
+    gap: 6px;
+  }
+}
+
 </style>
 </head>
 <body>
